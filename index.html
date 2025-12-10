@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Enterprise Lead Management System</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f5f7fb;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #0b1a33;
+      color: #ffffff;
+      padding: 20px 40px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+    header p {
+      margin: 4px 0 0;
+      font-size: 14px;
+      color: #c3c9dd;
+    }
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      background-color: #ffffff;
+      padding: 24px 32px 32px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    h2 {
+      margin-top: 0;
+      color: #0b1a33;
+      font-size: 20px;
+    }
+    .field-group {
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #222;
+    }
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 4px;
+      border: 1px solid #ccd2e3;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .inline-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .inline-group label {
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 0;
+    }
+    button {
+      background-color: #0b1a33;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #142446;
+    }
+    .summary {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid #e0e4f0;
+    }
+    .summary h3 {
+      margin-top: 0;
+      color: #0b1a33;
+      font-size: 18px;
+    }
+    .summary-item {
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+    .summary-label {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mini Enterprise Lead Management System</h1>
+  <p>Capture client project inquiries in one structured, professional form.</p>
+</header>
+
+<main>
+  <h2>Client Project Inquiry Form</h2>
+
+  <form id="leadForm">
+    <div class="field-group">
+      <label for="companyName">Company Name *</label>
+      <input type="text" id="companyName" required>
+    </div>
+
+    <div class="field-group">
+      <label for="contactPerson">Contact Person *</label>
+      <input type="text" id="contactPerson" required>
+    </div>
+
+    <div class="field-group">
+      <label for="businessEmail">Business Email *</label>
+      <input type="email" id="businessEmail" required>
+    </div>
+
+    <div class="field-group">
+      <label for="projectType">Project Type *</label>
+      <select id="projectType" required>
+        <option value="">Select project type</option>
+        <option>Website Development</option>
+        <option>Mobile App</option>
+        <option>SaaS Product</option>
+        <option>Digital Marketing</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field-group">
+      <label>Required Features (select at least one) *</label>
+      <div class="inline-group">
+        <label><input type="checkbox" name="features" value="User Login"> User Login</label>
+        <label><input type="checkbox" name="features" value="Admin Dashboard"> Admin Dashboard</label>
+        <label><input type="checkbox" name="features" value="Payments"> Payments</label>
+        <label><input type="checkbox" name="features" value="Analytics"> Analytics</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label>Budget Range (required) *</label>
+      <div class="inline-group">
+        <label><input type="radio" name="budget" value="Under $1,000" required> Under $1,000</label>
+        <label><input type="radio" name="budget" value="$1,000 – $5,000"> $1,000 – $5,000</label>
+        <label><input type="radio" name="budget" value="Above $5,000"> Above $5,000</label>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <label for="description">Project Description *</label>
+      <textarea id="description" required
+        placeholder="Briefly describe your project, timelines, and goals."></textarea>
+    </div>
+
+    <button type="submit">Submit Lead</button>
+  </form>
+
+  <div id="summary" class="summary" style="display:none;">
+    <h3>Submitted Lead Summary</h3>
+    <div class="summary-item">
+      <span class="summary-label">Company:</span>
+      <span id="sCompany"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Contact Person:</span>
+      <span id="sContact"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Business Email:</span>
+      <span id="sEmail"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Project Type:</span>
+      <span id="sProjectType"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Required Features:</span>
+      <span id="sFeatures"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Budget Range:</span>
+      <span id="sBudget"></span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Project Description:</span>
+      <span id="sDescription"></span>
+    </div>
+  </div>
+</main>
+
+<script>
+  document.getElementById('leadForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    const featuresChecked = Array.from(
+      document.querySelectorAll('input[name="features"]:checked')
+    );
+    if (featuresChecked.length === 0) {
+      alert('Please select at least one required feature.');
+      return;
+    }
+
+    const company = document.getElementById('companyName').value.trim();
+    const contact = document.getElementById('contactPerson').value.trim();
+    const email = document.getElementById('businessEmail').value.trim();
+    const projectType = document.getElementById('projectType').value;
+    const budget = document.querySelector('input[name="budget"]:checked').value;
+    const description = document.getElementById('description').value.trim();
+
+    const featureList = featuresChecked.map(f => f.value).join(', ');
+
+    document.getElementById('sCompany').textContent = company;
+    document.getElementById('sContact').textContent = contact;
+    document.getElementById('sEmail').textContent = email;
+    document.getElementById('sProjectType').textContent = projectType;
+    document.getElementById('sFeatures').textContent = featureList;
+    document.getElementById('sBudget').textContent = budget;
+    document.getElementById('sDescription').textContent = description;
+
+    document.getElementById('summary').style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>
